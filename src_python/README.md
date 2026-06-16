@@ -20,7 +20,7 @@ This directory contains a Python rewrite of the original Qt/C++ ShortestPathFind
 ## Install and run
 
 ```bash
-cd python
+cd src_python
 uv sync --all-groups
 uv run shortest-path-finder
 ```
