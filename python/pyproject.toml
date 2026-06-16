@@ -1,0 +1,45 @@
+[project]
+name = "shortest-path-finder"
+version = "0.1.0"
+description = "Python/PyQt rewrite of the ShortestPathFinder grid pathfinding visualizer."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "PyQt6>=6.7",
+]
+
+[project.scripts]
+shortest-path-finder = "shortest_path_finder.app:main"
+spf-cli = "shortest_path_finder.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10",
+    "pytest>=8.2",
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+mypy_path = "src"
+disallow_subclassing_any = false
+
+[[tool.mypy.overrides]]
+module = ["PyQt6.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
